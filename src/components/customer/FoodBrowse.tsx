@@ -8,64 +8,80 @@ import clsx from 'clsx';
 const CUISINE_FILTERS = ['All', 'Pizza', 'Burgers', 'Sushi', 'Indian', 'Chinese', 'Salads', 'Desserts'];
 
 const CUISINE_GRADIENTS = [
-  'from-red-500 to-orange-600',
-  'from-violet-500 to-purple-600',
-  'from-emerald-500 to-teal-600',
-  'from-sky-500 to-blue-600',
-  'from-pink-500 to-rose-600',
-  'from-amber-500 to-yellow-600',
+  'from-orange-500/30 to-red-600/30',
+  'from-violet-500/30 to-purple-600/30',
+  'from-emerald-500/30 to-teal-600/30',
+  'from-sky-500/30 to-blue-600/30',
+  'from-pink-500/30 to-rose-600/30',
+  'from-amber-500/30 to-yellow-600/30',
 ];
 
 const RestaurantCard: React.FC<{ restaurant: Restaurant; index: number }> = ({ restaurant, index }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: index * 0.06 }}
-    className="group rounded-2xl bg-white/[0.03] border border-white/[0.07] overflow-hidden hover:border-white/15 hover:bg-white/[0.05] transition-all cursor-pointer"
+    transition={{ delay: index * 0.05, duration: 0.3 }}
+    className="group relative overflow-hidden rounded-2xl bg-white/[0.02] backdrop-blur-xl border border-white/[0.08] hover:border-white/15 hover:shadow-2xl hover:shadow-violet-500/5 transition-all duration-300 cursor-pointer"
   >
-    <div className={clsx('h-32 bg-gradient-to-br relative', CUISINE_GRADIENTS[index % CUISINE_GRADIENTS.length])}>
-      <div className="absolute inset-0 bg-black/20" />
-      <div className="absolute top-3 left-3 flex gap-1.5">
+    {/* Card Header Background Gradient */}
+    <div className={clsx('h-36 bg-gradient-to-br relative overflow-hidden border-b border-white/[0.05]', CUISINE_GRADIENTS[index % CUISINE_GRADIENTS.length])}>
+      {/* Decorative patterns */}
+      <div className="absolute inset-0 bg-black/35 backdrop-blur-[1px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-white/[0.02] rounded-full blur-2xl" />
+      
+      {/* Tags */}
+      <div className="absolute top-4 left-4 flex gap-1.5 z-10">
         {restaurant.isOpen ? (
-          <span className="text-[10px] font-bold text-white bg-emerald-500/80 backdrop-blur px-2 py-0.5 rounded-full">OPEN</span>
+          <span className="text-[10px] font-bold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md px-2.5 py-0.5 rounded-full">OPEN</span>
         ) : (
-          <span className="text-[10px] font-bold text-white bg-black/50 backdrop-blur px-2 py-0.5 rounded-full">CLOSED</span>
+          <span className="text-[10px] font-bold tracking-wider text-zinc-400 bg-black/60 border border-white/[0.05] backdrop-blur-md px-2.5 py-0.5 rounded-full">CLOSED</span>
         )}
         {index % 3 === 0 && (
-          <span className="text-[10px] font-bold text-amber-300 bg-black/50 backdrop-blur px-2 py-0.5 rounded-full flex items-center gap-1">
-            <Flame size={9} /> Popular
+          <span className="text-[10px] font-bold tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 backdrop-blur-md px-2.5 py-0.5 rounded-full flex items-center gap-1">
+            <Flame size={10} className="animate-pulse" /> POPULAR
           </span>
         )}
       </div>
-      <div className="absolute bottom-3 right-3">
-        <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-          <span className="text-lg">🍽️</span>
+
+      {/* Cuisine Badge in circle */}
+      <div className="absolute bottom-4 right-4 z-10">
+        <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+          <span className="text-xl">🍽️</span>
         </div>
       </div>
     </div>
 
-    <div className="p-4">
-      <div className="flex items-start justify-between">
+    {/* Content */}
+    <div className="p-5">
+      <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <h3 className="text-white font-semibold text-sm truncate group-hover:text-violet-300 transition-colors">{restaurant.name}</h3>
-          <p className="text-white/40 text-xs mt-0.5 truncate">
+          <h3 className="text-white font-bold text-base truncate group-hover:text-violet-400 transition-colors duration-200 leading-tight">
+            {restaurant.name}
+          </h3>
+          <p className="text-zinc-500 text-xs mt-1.5 truncate">
             {restaurant.cuisine?.slice(0, 3).join(' • ')}
           </p>
         </div>
-        <ChevronRight size={16} className="text-white/20 group-hover:text-white/50 transition-colors flex-shrink-0 mt-0.5" />
+        <div className="w-7 h-7 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-500 group-hover:text-white group-hover:bg-white/[0.06] transition-all">
+          <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+        </div>
       </div>
 
-      <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/5">
-        <div className="flex items-center gap-1 text-xs">
-          <Star size={11} className="text-amber-400 fill-amber-400" />
-          <span className="text-white/70 font-medium">{restaurant.rating?.toFixed(1) ?? '4.5'}</span>
+      <div className="flex items-center gap-4 mt-5 pt-4 border-t border-white/[0.04]">
+        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold">
+          <Star size={11} className="fill-amber-400" />
+          <span>{restaurant.rating?.toFixed(1) ?? '4.5'}</span>
         </div>
-        <div className="flex items-center gap-1 text-xs text-white/40">
-          <Clock size={11} />
-          <span>{restaurant.estimatedDeliveryTime ?? 30} min</span>
+        <div className="flex items-center gap-1 text-xs text-zinc-400 font-medium">
+          <Clock size={12} className="text-zinc-500" />
+          <span>{restaurant.estimatedDeliveryTime ?? 30} mins</span>
         </div>
-        <div className="text-xs text-white/40 ml-auto">
-          ${restaurant.deliveryFee?.toFixed(2) ?? '0.00'} delivery
+        <div className="text-xs text-zinc-500 font-medium ml-auto">
+          {restaurant.deliveryFee === 0 ? (
+            <span className="text-emerald-400 font-bold">Free delivery</span>
+          ) : (
+            <span>${restaurant.deliveryFee?.toFixed(2) ?? '0.00'} delivery</span>
+          )}
         </div>
       </div>
     </div>
@@ -92,57 +108,61 @@ const FoodBrowse: React.FC = () => {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      {/* Title */}
       <div>
-        <h2 className="text-white text-xl font-bold">Discover Food</h2>
-        <p className="text-white/40 text-sm mt-0.5">Order from the best restaurants near you</p>
+        <h2 className="text-white text-2xl font-bold tracking-tight">Discover Food</h2>
+        <p className="text-zinc-400 text-xs mt-1">Premium curations from the finest partner merchants near you</p>
       </div>
 
-      <div className="relative">
-        <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
+      {/* Glass Search Bar */}
+      <div className="relative group">
+        <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-violet-400 transition-colors" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search restaurants, cuisines..."
-          className="w-full bg-white/[0.04] border border-white/10 rounded-2xl pl-10 pr-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-violet-500/50 focus:bg-white/[0.06] transition-all"
+          placeholder="Search restaurants, cuisines, culinary experiences..."
+          className="w-full bg-white/[0.02] backdrop-blur-xl border border-white/[0.08] rounded-2xl pl-11 pr-4 py-3.5 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500/40 focus:bg-white/[0.04] focus:shadow-[0_0_20px_rgba(139,92,246,0.06)] transition-all duration-300"
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      {/* Promos */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
-          { label: 'Free Delivery', sub: 'On first order', icon: <Award size={20} className="text-white" />, gradient: 'from-violet-500 to-purple-600' },
-          { label: 'Healthy Picks', sub: 'Low calorie options', icon: <Leaf size={20} className="text-white" />, gradient: 'from-emerald-500 to-teal-600' },
-          { label: 'Trending Now', sub: 'Most ordered today', icon: <Flame size={20} className="text-white" />, gradient: 'from-orange-500 to-red-600' },
+          { label: 'Free Delivery', sub: 'On initial purchase runs', icon: <Award size={18} className="text-white" />, gradient: 'from-violet-500/20 to-purple-600/10 border-violet-500/30' },
+          { label: 'Healthy Picks', sub: 'Low calorie & organic blends', icon: <Leaf size={18} className="text-white" />, gradient: 'from-emerald-500/20 to-teal-600/10 border-emerald-500/30' },
+          { label: 'Trending Now', sub: 'Highly ordered delicacies', icon: <Flame size={18} className="text-white" />, gradient: 'from-orange-500/20 to-red-600/10 border-orange-500/30' },
         ].map((b, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.08 }}
-            className={clsx('relative overflow-hidden rounded-2xl p-4 bg-gradient-to-br cursor-pointer hover:scale-[1.02] transition-transform', b.gradient)}
+            transition={{ delay: i * 0.05, duration: 0.3 }}
+            className={clsx('relative overflow-hidden rounded-2xl p-5 border bg-white/[0.01] backdrop-blur-xl cursor-pointer hover:scale-[1.01] hover:border-white/20 transition-all duration-200 group', b.gradient)}
           >
-            <div className="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-white/10" />
-            <div className="relative flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">{b.icon}</div>
+            <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-white/[0.01] blur-md group-hover:scale-110 transition-transform" />
+            <div className="relative flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shadow-lg group-hover:bg-white/10 transition-colors">{b.icon}</div>
               <div>
-                <p className="text-white font-semibold text-sm">{b.label}</p>
-                <p className="text-white/60 text-xs">{b.sub}</p>
+                <p className="text-white font-bold text-sm leading-tight">{b.label}</p>
+                <p className="text-zinc-400 text-[11px] mt-1">{b.sub}</p>
               </div>
             </div>
           </motion.div>
         ))}
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+      {/* Cuisine filter pills */}
+      <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
         {CUISINE_FILTERS.map((c) => (
           <button
             key={c}
             onClick={() => setActiveCuisine(c)}
             className={clsx(
-              'flex-shrink-0 px-4 py-2 rounded-xl text-xs font-medium border transition-all',
+              'flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold border transition-all duration-200',
               activeCuisine === c
-                ? 'bg-violet-500/20 text-violet-400 border-violet-500/30'
-                : 'text-white/40 border-white/10 hover:border-white/20 hover:text-white/60'
+                ? 'bg-violet-500/10 text-violet-400 border-violet-500/30 shadow-[0_0_15px_rgba(139,92,246,0.1)]'
+                : 'text-zinc-400 border-white/[0.06] bg-white/[0.01] hover:border-white/20 hover:text-zinc-100 hover:bg-white/[0.03]'
             )}
           >
             {c}
@@ -150,19 +170,25 @@ const FoodBrowse: React.FC = () => {
         ))}
       </div>
 
+      {/* Grid List */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {[...Array(6)].map((_, i) => <div key={i} className="h-48 rounded-2xl bg-white/[0.03] border border-white/[0.07] animate-pulse" />)}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="h-64 rounded-2xl bg-white/[0.02] border border-white/[0.08] animate-pulse" />
+          ))}
         </div>
       ) : (
         <>
-          <p className="text-white/30 text-xs">{filtered.length} restaurant{filtered.length !== 1 ? 's' : ''} found</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {filtered.map((r, i) => <RestaurantCard key={r._id} restaurant={r} index={i} />)}
+          <p className="text-zinc-500 text-[11px] uppercase tracking-wider font-bold">{filtered.length} merchant partners active</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filtered.map((r, i) => (
+              <RestaurantCard key={r._id} restaurant={r} index={i} />
+            ))}
           </div>
           {filtered.length === 0 && (
-            <div className="py-16 text-center">
-              <p className="text-white/30">No restaurants match your search</p>
+            <div className="py-20 text-center border border-dashed border-white/5 rounded-2xl bg-white/[0.01]">
+              <p className="text-zinc-500 text-sm">No kitchen matches this selection</p>
+              <p className="text-zinc-600 text-xs mt-1">Try resetting your culinary filter parameters</p>
             </div>
           )}
         </>
@@ -180,7 +206,7 @@ function generateMockRestaurants(): Restaurant[] {
     description: 'Delicious food made with love',
     cuisine: cuisines[i] ?? [],
     rating: 3.8 + Math.random() * 1.2,
-    deliveryFee: Math.random() * 3 + 1,
+    deliveryFee: Math.random() > 0.5 ? 0 : Math.random() * 3 + 1,
     estimatedDeliveryTime: Math.floor(Math.random() * 25) + 20,
     isOpen: i % 5 !== 3,
     address: { street: '100 Food St', city: 'New York', postalCode: '10001' },
